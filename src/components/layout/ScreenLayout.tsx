@@ -1,31 +1,35 @@
-import { useResponsive } from '@/src/hooks/StatusMobileHook';
-import React from 'react';
-import { ScrollView, StyleSheet, ViewStyle } from 'react-native';
+// src/components/layout/ScreenLayout.tsx
+import { theme } from "@/src/styles/themes";
+import { useRouter, useSegments } from "expo-router";
+import React from "react";
+import { SafeAreaView, StatusBar } from "react-native";
 
 interface ScreenLayoutProps {
   children: React.ReactNode;
-  style?: ViewStyle;
+  withSafeArea?: boolean;
 }
 
-export const ScreenLayout: React.FC<ScreenLayoutProps> = ({ children, style }) => {
-  const { isMobile } = useResponsive();
+export const ScreenLayout: React.FC<ScreenLayoutProps> = ({ 
+  children, 
+  withSafeArea = true 
+}) => {
+  const router = useRouter();
+  const segments = useSegments();
+
+  const Wrapper = withSafeArea ? SafeAreaView : React.Fragment;
+  const wrapperProps = withSafeArea 
+    ? { style: { flex: 1, backgroundColor: theme.colors.background } }
+    : {};
 
   return (
-    <ScrollView 
-      style={[
-        styles.mainContent, 
-        { paddingHorizontal: isMobile ? 16 : 32 },
-        style
-      ]}
-    >
-      {children}
-    </ScrollView>
+    <>
+      <StatusBar 
+        barStyle="dark-content" 
+        backgroundColor={theme.colors.background}
+      />
+      <Wrapper {...wrapperProps}>
+        {children}
+      </Wrapper>
+    </>
   );
 };
-
-const styles = StyleSheet.create({
-  mainContent: {
-    flex: 1,
-    paddingVertical: 32,
-  },
-});
