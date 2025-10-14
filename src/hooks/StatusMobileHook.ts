@@ -1,8 +1,9 @@
-import { Dimensions } from "react-native";
+import { useWindowDimensions } from 'react-native';
 
+export const useResponsive = () => {
+  const { width } = useWindowDimensions();
 
-export const useResponsive = () => { 
-  const isMobile = Dimensions.get('window').width < 768;
+  const isMobile = width <= 768;
 
-  return { isMobile };
-}
+  return { width, isMobile };
+};
