@@ -1,10 +1,14 @@
-import { StyleSheet, Text, View } from "react-native";
+import { ScreenLayout } from "@/src/components/layout/ScreenLayout";
+import { StyleSheet } from "react-native";
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text} >Edit app/index.tsx to edit this screen.</Text>
-    </View>
+    <ScreenLayout>
+      {/* Head */}
+      <></>
+      {/* Main Content */}
+      {/* Footer */}
+    </ScreenLayout>
   );
 }
 
